@@ -149,14 +149,14 @@ export const DuplicateModal: FC<DuplicateModalProps> = ({ pageId, wikiId }) => {
           </Alert>
         </div>
         <div className="d-flex mb-24 gap-8">
-          <label className="switch">
+          <label className="wiki-toggle">
             <input
               type="checkbox"
               disabled={!hasSubPages}
               checked={hasSubPages ? shouldIncludeSubPages : false}
               onChange={toggleShouldIncludeSubPages}
             />
-            <span className="slider round"></span>
+            <span className="wiki-toggle-slider round"></span>
           </label>
           <label className="form-label">
             {t('wiki.page.duplicate.checkbox.label')}

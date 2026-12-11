@@ -6,9 +6,9 @@ export const Toggle = forwardRef<
   InputHTMLAttributes<HTMLInputElement>
 >(({ ...restProps }, ref) => {
   return (
-    <label className="switch">
+    <label className="wiki-toggle">
       <input type="checkbox" ref={ref} {...restProps} />
-      <span className="slider round"></span>
+      <span className="wiki-toggle-slider round"></span>
     </label>
   );
 });

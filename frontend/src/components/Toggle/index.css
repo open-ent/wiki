@@ -1,17 +1,21 @@
-.switch {
+/*
+ * Préfixe wiki- : des classes globales .switch et .slider écraseraient le composant
+ * Switch du socle (même noms), utilisé notamment par la fenêtre des graphiques de l'éditeur.
+ */
+.wiki-toggle {
   position: relative;
   display: inline-block;
   width: 34px;
   height: 20px;
 }
 
-.switch input {
+.wiki-toggle input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.slider {
+.wiki-toggle-slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -24,7 +28,7 @@
   padding: 2px;
 }
 
-.slider:before {
+.wiki-toggle-slider:before {
   position: absolute;
   content: '';
   height: 16px;
@@ -36,28 +40,28 @@
   transition: 0.4s;
 }
 
-input:checked + .slider {
+.wiki-toggle input:checked + .wiki-toggle-slider {
   background-color: #2196f3;
 }
 
-input:focus + .slider {
+.wiki-toggle input:focus + .wiki-toggle-slider {
   box-shadow: 0 0 1px #2196f3;
 }
 
-input:checked + .slider:before {
+.wiki-toggle input:checked + .wiki-toggle-slider:before {
   -webkit-transform: translateX(14px);
   -ms-transform: translateX(14px);
   transform: translateX(14px);
 }
 
-input[type='checkbox']:disabled + .slider {
+.wiki-toggle input[type='checkbox']:disabled + .wiki-toggle-slider {
   cursor: not-allowed;
 }
 
-.slider.round {
+.wiki-toggle-slider.round {
   border-radius: 32px;
 }
 
-.slider.round:before {
+.wiki-toggle-slider.round:before {
   border-radius: 50%;
 }
