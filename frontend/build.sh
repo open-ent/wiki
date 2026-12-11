@@ -49,14 +49,15 @@ clean () {
   rm -rf build 
   rm -rf .pnpm-store
   # rm -f package.json 
-  rm -f pnpm-lock.yaml
+  # Le lockfile est versionné dans le fork : le supprimer faisait résoudre chaque build
+  # sur les dernières versions (@tiptap/core 2.27.3 au lieu de 2.11.0).
 }
 
 init() {
   if [ "$NO_DOCKER" = "true" ] ; then
-    pnpm install
+    pnpm install --frozen-lockfile
   else
-    docker-compose run -e NPM_TOKEN -e TIPTAP_PRO_TOKEN --rm -u "$USER_UID:$GROUP_GID" node sh -c "pnpm install"
+    docker-compose run -e NPM_TOKEN -e TIPTAP_PRO_TOKEN --rm -u "$USER_UID:$GROUP_GID" node sh -c "pnpm install --frozen-lockfile"
   fi
 }
 
