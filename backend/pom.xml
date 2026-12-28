@@ -93,6 +93,12 @@
                     <groupId>io.edifice</groupId>
                     <artifactId>edifice-quarkus-contract-utils</artifactId>
                 </exclusion>
+                <exclusion>
+                    <!-- broker-nats 6.13-SNAPSHOT tiré en transitif par le client wiki-generator : les broker-* vivent
+                         désormais dans entcore en 6.16.14-patched (ex. : le fat jar embarquait META-INF/maven/org.entcore/broker-nats en 6.13) -->
+                    <groupId>org.entcore</groupId>
+                    <artifactId>broker-nats</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
     </dependencies>
